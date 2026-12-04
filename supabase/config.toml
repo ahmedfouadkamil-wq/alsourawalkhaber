@@ -1,0 +1,3 @@
+[functions.invite-editor]
+verify_jwt = true
+entrypoint = "./functions/invite-editor/index.ts"

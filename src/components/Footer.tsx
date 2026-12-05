@@ -1,11 +1,17 @@
 import { ArrowUpLeft, Facebook, Instagram, Mail, Youtube } from 'lucide-react';
 import { Brand } from '@/components/Brand';
+import type { SiteSettings } from '@/lib/types';
 
 type FooterProps = {
   onNavigate: (href: string) => void;
+  settings?: SiteSettings | null;
 };
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, settings }: FooterProps) {
+  const instagram = settings?.instagram_url?.trim() || 'https://www.instagram.com';
+  const facebook = settings?.facebook_url?.trim() || 'https://www.facebook.com';
+  const email = settings?.contact_email?.trim() || 'hello@image-news.example';
+
   return (
     <footer className="site-footer">
       <div className="footer-grid container">
@@ -13,10 +19,10 @@ export function Footer({ onNavigate }: FooterProps) {
           <Brand />
           <p>منصة طلابية مستقلة تحتفي بأقلام ومواهب طلبة الإعلام الرقمي في جامعة ديالى.</p>
           <div className="social-links" aria-label="حسابات التواصل الاجتماعي">
-            <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="فيسبوك"><Facebook size={17} /></a>
-            <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="إنستغرام"><Instagram size={17} /></a>
+            <a href={facebook} target="_blank" rel="noreferrer" aria-label="فيسبوك"><Facebook size={17} /></a>
+            <a href={instagram} target="_blank" rel="noreferrer" aria-label="إنستغرام"><Instagram size={17} /></a>
             <a href="https://www.youtube.com" target="_blank" rel="noreferrer" aria-label="يوتيوب"><Youtube size={17} /></a>
-            <a href="mailto:hello@image-news.example" aria-label="البريد الإلكتروني"><Mail size={17} /></a>
+            <a href={`mailto:${email}`} aria-label="البريد الإلكتروني"><Mail size={17} /></a>
           </div>
         </div>
         <div>
@@ -32,7 +38,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <span className="footer-label">لنتواصل</span>
           <div className="footer-contact">
             <p>جامعة ديالى — قسم الإعلام الرقمي</p>
-            <p dir="ltr">hello@image-news.example</p>
+            <p dir="ltr">{email}</p>
             <p>ديالى، العراق</p>
           </div>
         </div>

@@ -1,3 +1,26 @@
+export type UserRole = 'visitor' | 'editor' | 'super_admin';
+export type ProfileStatus = 'active' | 'suspended';
+export type ApprovalStatus = 'draft' | 'pending' | 'approved' | 'rejected';
+
+export type Profile = {
+  id: string;
+  email: string;
+  display_name: string;
+  role: UserRole;
+  status: ProfileStatus;
+  created_at: string;
+  updated_at: string;
+};
+
+export type SiteSettings = {
+  id: boolean;
+  instagram_url: string;
+  facebook_url: string;
+  contact_email: string;
+  updated_by: string | null;
+  updated_at: string;
+};
+
 export type Article = {
   id: string;
   slug: string;
@@ -16,6 +39,7 @@ export type Article = {
   is_featured: boolean;
   is_breaking: boolean;
   is_demo: boolean;
+  approval_status: ApprovalStatus;
   created_by: string | null;
   created_at: string;
   updated_at: string;
